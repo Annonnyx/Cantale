@@ -3,8 +3,11 @@ import Link from "next/link";
 import { getSessionUser, type SessionUser } from "@/server/session";
 import { getPlayerByUuid, type Player } from "@/server/repo/players";
 import { getFactionByMemberUuid } from "@/server/repo/factions";
+import { getPlayerPrestige } from "@/server/repo/prestige";
 import { Stamp } from "@/components/ui/stamp";
 import { SkinViewer } from "@/components/profile/skin-viewer";
+import { isFloodgateUuid } from "@/lib/bedrock";
+import { formatPlayerPrestige } from "@/lib/prestige";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: identified ? "Profil" : "Connexion",
     description: identified
       ? "Profil joueur CANTALE — statistiques et royaume."
-      : "Connecte-toi avec Discord pour retrouver ton profil CANTALE.",
+      : "Connecte-toi avec Discord pour retrouver ton profil CANTALE, Java ou Bedrock.",
     robots: { index: false, follow: false },
   };
 }
@@ -83,7 +86,8 @@ function AnonymousView({ erreur }: { erreur: string | undefined }) {
         </h1>
         <p className="max-w-xl text-base leading-relaxed text-steel">
           Le site se connecte uniquement via Discord. Aucun mot de passe, aucun formulaire :
-          ton compte Discord est ta clé d&apos;entrée.
+          ton compte Discord est ta clé d&apos;entrée. Java et Bedrock se lient ensuite
+          avec le même `/link`.
         </p>
       </header>
 
@@ -145,11 +149,13 @@ function UnlinkedView({ user }: { user: SessionUser }) {
               Étape 1 — En jeu
             </span>
             <p className="text-sm leading-relaxed text-steel">
-              Connecte-toi sur CANTALE et tape{" "}
+              Connecte-toi sur CANTALE, Java ou Bedrock, et tape{" "}
               <code className="border border-iron-line bg-ash-deep px-1.5 py-0.5 font-tech text-xs text-bone">
                 /link
               </code>
               . Le serveur te remet un code de liaison à 6 caractères, valable 10 minutes.
+              Un compte Bedrock reçoit un UUID Floodgate distinct : le flux Discord reste
+              le même.
             </p>
           </li>
           <li className="flex flex-col gap-2">
@@ -170,8 +176,9 @@ function UnlinkedView({ user }: { user: SessionUser }) {
               <code className="border border-iron-line bg-ash-deep px-1.5 py-0.5 font-tech text-xs text-bone">
                 /link &lt;code&gt; &lt;ton_pseudo&gt;
               </code>{" "}
-              auprès du bot : le code reçu en jeu, puis ton pseudo Minecraft exact, avec les
-              majuscules.
+              auprès du bot : le code reçu en jeu, puis ton pseudo en jeu. Java : le
+              pseudo exact, avec les majuscules. Bedrock : le gamertag, avec ou sans le
+              préfixe Floodgate (souvent un point).
             </p>
           </li>
           <li className="flex flex-col gap-2">
@@ -228,6 +235,11 @@ function RoleStamps({ user }: { user: SessionUser }) {
       <Stamp tone="ember" rotation={-1}>
         Compte lié
       </Stamp>
+      {user.mc?.bedrock ? (
+        <Stamp tone="steel" rotation={-2}>
+          Bedrock
+        </Stamp>
+      ) : null}
     </div>
   );
 }
@@ -257,9 +269,11 @@ function StatsGrid({ player }: { player: Player }) {
 
 async function ProfileView({ user }: { user: SessionUser }) {
   const uuid = user.mc?.uuid ?? "";
-  const [player, faction] = await Promise.all([
+  const bedrock = Boolean(user.mc?.bedrock || (uuid && isFloodgateUuid(uuid)));
+  const [player, faction, prestige] = await Promise.all([
     uuid ? getPlayerByUuid(uuid).catch(() => null) : Promise.resolve(null),
     uuid ? getFactionByMemberUuid(uuid).catch(() => null) : Promise.resolve(null),
+    uuid ? getPlayerPrestige(uuid).catch(() => null) : Promise.resolve(null),
   ]);
 
   const username = player?.username ?? user.mc?.username ?? "Inconnu";
@@ -300,8 +314,29 @@ async function ProfileView({ user }: { user: SessionUser }) {
               <span className="text-bone">{displayName(user.discordUser)}</span>
               {" "}↔ Minecraft{" "}
               <span className="text-bone">{username}</span>
+              {bedrock ? " · Bedrock Floodgate" : " · Java"}
             </p>
+            {bedrock ? (
+              <p className="text-sm leading-relaxed text-steel">
+                UUID Floodgate{" "}
+                <code className="border border-iron-line bg-ash-deep px-1.5 py-0.5 font-tech text-xs text-bone">
+                  {uuid}
+                </code>
+                . Distinct d&apos;un UUID Java hors-ligne, lié par le même `/link`.
+              </p>
+            ) : null}
           </div>
+
+          {prestige ? (
+            <div className="flex flex-col gap-2 border border-iron-line bg-iron p-5">
+              <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-steel">
+                Prestige joueur
+              </span>
+              <p className="font-display text-2xl font-semibold text-bone">
+                {formatPlayerPrestige(prestige.points)}
+              </p>
+            </div>
+          ) : null}
 
           {player ? (
             <StatsGrid player={player} />

@@ -17,12 +17,12 @@ export function Histoire() {
           <p>
             CANTALE est né d&apos;un plugin entièrement développé pour le serveur. La
             Saison 1 ouvre une page blanche : nouveaux mondes, nouvelle identité,
-            joueurs à zéro. L&apos;ancienne saison à vies limitées n&apos;est plus la vitrine.
+            joueurs à zéro.
           </p>
           <p>
             Ici, on construit un royaume, on farme, on commerce, on se bat en warzone
-            et on siège le soir. Le respawn est libre. Les claims protègent les bases
-            hors guerre. Java vanilla, Bedrock et le mod Fabric optionnel partagent
+            et on siège le soir. On réapparaît librement après une mort. Les territoires
+            protègent les bases hors guerre. Java vanilla, Bedrock et le mod Fabric optionnel partagent
             le même serveur.
           </p>
           <p>

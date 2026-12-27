@@ -6,13 +6,15 @@ import {
   getArticleHref,
   getFeaturedArticles,
 } from "@/lib/wiki-content";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { WikiSearch } from "./wiki-search";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Wiki",
   description:
     "Le registre complet du serveur CANTALE : commandes, royaumes, économie, quatre mondes, événements et items forgés.",
-};
+  path: "/wiki",
+});
 
 export default function WikiPage() {
   const featured = getFeaturedArticles();

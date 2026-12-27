@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { LegalLink, LegalPageShell, type LegalSection } from "@/components/legal/legal-page";
+import { CONTACT_EMAIL, publicPageMetadata } from "@/lib/site-seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Politique de confidentialité",
   description:
     "Politique de confidentialité RGPD de CANTALE : données Discord OAuth, profils Minecraft, formulaires, droits des personnes.",
-};
+  path: "/confidentialite",
+});
 
 const UPDATED = "12 août 2026";
 const DISCORD = "https://discord.gg/65a9upGPHx";
-const CONTACT_EMAIL = "contact@cantale.fun";
 
 const SECTIONS: LegalSection[] = [
   {

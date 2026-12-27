@@ -3,15 +3,17 @@ import Link from "next/link";
 import { getSessionIdentity } from "@/server/session";
 import { getLastVotesBySite, getVoteStats, type VoteStats } from "@/server/repo/votes";
 import { VOTE_SITES, matchVoteSite, nowUnixSeconds } from "./vote-sites";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { VoteSiteCard } from "./vote-site-card";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Vote",
   description:
     "Vote pour CANTALE sur les sites partenaires : Cantox modéré, clé Vote, parfois quelques Couronnes. Les votes ne décident pas les classements de royaume.",
-};
+  path: "/vote",
+});
 
 /** Mois courant au format YYYYMM en UTC — même convention que le plugin. */
 function currentMonthKey(): number {

@@ -9,6 +9,7 @@ import { getPlayerByName, getPlayerByUuid, type Player } from "@/server/repo/pla
 import { getOnlinePlayersFromStatus, lookupPlayer } from "@/server/repo/admin";
 import { canAccessSiteAdmin, getSessionUser } from "@/server/session";
 import { playerProfilePath } from "@/lib/player-profile";
+import { publicPageMetadata } from "@/lib/site-seo";
 
 export const dynamic = "force-dynamic";
 
@@ -65,11 +66,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { uuid: raw } = await params;
   const player = await resolvePlayer(decodeURIComponent(raw)).catch(() => null);
   const name = player?.username ?? "Joueur";
-  return {
+  const path = player ? playerProfilePath(player.uuid) : `/joueur/${encodeURIComponent(raw)}`;
+  return publicPageMetadata({
     title: name,
     description: `Profil CANTALE de ${name} — statistiques et royaume.`,
-    robots: { index: true, follow: true },
-  };
+    path,
+  });
 }
 
 export default async function JoueurProfilePage({ params }: { params: Params }) {

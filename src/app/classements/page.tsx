@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
+import { publicPageMetadata } from "@/lib/site-seo";
+import { getKingdomRankings, type KingdomRankingsPayload } from "@/server/repo/kingdom-rankings";
 import { ClassementsS1 } from "./classements-s1";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Classements",
   description:
     "Les quatre classements de royaume de CANTALE Saison 1 : PvP, Build, Économie et Events.",
-};
+  path: "/classements",
+});
 
-/**
- * Vitrine S1 : quatre boards de royaume. Les scores live arriveront avec le
- * plugin S1 — aucun chiffre n'est inventé ici. L'ancien client joueur
- * (kills / Cantox / vies) reste sur disque, hors vitrine.
- */
-export default function ClassementsPage() {
+export default async function ClassementsPage() {
+  let boards: KingdomRankingsPayload | null = null;
+  try {
+    boards = await getKingdomRankings(25);
+  } catch {
+    boards = null;
+  }
+
   return (
     <main className="mx-auto w-full max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <header className="flex flex-col gap-4 pb-14">
@@ -30,7 +35,7 @@ export default function ClassementsPage() {
           Les votes restent un bonus d&apos;ambiance, plafonné à 5&nbsp;% du score.
         </p>
       </header>
-      <ClassementsS1 />
+      <ClassementsS1 boards={boards} />
     </main>
   );
 }

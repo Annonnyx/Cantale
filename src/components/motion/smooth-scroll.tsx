@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { isLightExperience } from "@/lib/experience";
 import "lenis/dist/lenis.css";
 
 function isReactHydrated(node: Element): boolean {
@@ -23,6 +24,8 @@ export function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (isLightExperience()) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({

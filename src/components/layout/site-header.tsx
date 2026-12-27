@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { DISCORD_URL } from "@/lib/site-seo";
 import { AuthEntry } from "./auth-entry";
+import { DesktopMoreMenu } from "./desktop-more-menu";
 import { HeaderJoin } from "./header-join";
 import { LiveCounter } from "./live-counter";
 import { MobileMenu } from "./mobile-menu";
@@ -9,20 +11,23 @@ const NAV_LINKS = [
   { href: "/royaumes", label: "Royaumes" },
   { href: "/classements", label: "Classements" },
   { href: "/carte", label: "Carte" },
-  { href: "/chat", label: "Chat" },
   { href: "/wiki", label: "Wiki" },
+  { href: "/boutique", label: "Boutique" },
   { href: "/vote", label: "Vote" },
-  { href: "/recrutement", label: "Recrutement" },
-  { href: "/partenariats", label: "Partenariats" },
 ];
 
 /** Découverte secondaire — footer + section « Plus » du menu. */
 const EXTRA_LINKS = [
+  { href: "/chat", label: "Chat" },
+  { href: "/recrutement", label: "Recrutement" },
+  { href: "/partenariats", label: "Partenariats" },
+  { href: "/a-propos", label: "À propos" },
   { href: "/reglement", label: "Règlement" },
-  { href: "/boutique", label: "Boutique" },
   { href: "/stats", label: "Statistiques" },
   { href: "/saison", label: "Saison 1" },
 ];
+
+const DISCORD_LINK = { href: DISCORD_URL, label: "Discord", external: true as const };
 
 export function SiteHeader() {
   return (
@@ -37,7 +42,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-5 xl:flex">
-          {NAV_LINKS.slice(0, 6).map((link) => (
+          {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -46,6 +51,15 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link font-tech text-[11px] uppercase tracking-[0.22em] text-steel-light hover:text-bone"
+          >
+            Discord
+          </a>
+          <DesktopMoreMenu links={EXTRA_LINKS} />
         </nav>
 
         <div className="flex items-center gap-4">
@@ -57,7 +71,7 @@ export function SiteHeader() {
             <HeaderJoin />
           </span>
           <MobileMenu
-            links={NAV_LINKS}
+            links={[...NAV_LINKS, DISCORD_LINK]}
             extraLinks={EXTRA_LINKS}
             authLink={{ href: "/connexion", label: "Connexion / Profil" }}
           />

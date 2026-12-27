@@ -5,15 +5,17 @@ import {
   getPlayerFactionId,
   getRecentGlobalChat,
 } from "@/server/repo/chat";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { ChatPanel } from "./chat-panel";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Chat",
   description:
     "Chat global et chat de royaume de CANTALE — lis le jeu depuis le site, parle si ton compte est lié.",
-};
+  path: "/chat",
+});
 
 export default async function ChatPage() {
   const session = await getSessionUser();

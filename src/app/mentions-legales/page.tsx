@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { LegalLink, LegalPageShell, type LegalSection } from "@/components/legal/legal-page";
+import { CONTACT_EMAIL, publicPageMetadata } from "@/lib/site-seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Mentions légales & CGU",
   description:
     "Mentions légales et conditions générales d'utilisation du site et du serveur Minecraft CANTALE, édités par Barneron Noé.",
-};
+  path: "/mentions-legales",
+});
 
 const UPDATED = "12 août 2026";
 const DISCORD = "https://discord.gg/65a9upGPHx";
-const CONTACT_EMAIL = "contact@cantale.fun";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -18,8 +19,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          Le site <strong className="text-bone">cantale.world</strong> (et ses miroirs éventuels
-          tels que cantale.fun) est édité par :
+          Le site <strong className="text-bone">www.cantale.world</strong> est édité par :
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
@@ -133,7 +133,7 @@ const SECTIONS: LegalSection[] = [
         <p>
           La boutique en ligne du site peut être désactivée. Lorsqu&apos;elle est active, les achats
           (Couronnes, cosmétiques et confort) sont soumis aux conditions affichées au moment du paiement et
-          éventuellement à celles du prestataire de paiement (ex. cantale.store).
+          éventuellement à celles du prestataire de paiement.
         </p>
         <p>
           Sauf mention contraire au moment de l&apos;achat : les avantages numériques sont livrés

@@ -1,23 +1,25 @@
+import Link from "next/link";
+
 const WORLDS = [
   {
     name: "Hub",
     role: "Sanctuaire",
-    text: "Spawn, shops, PNJ, tutoriel. Pas de PvP, pas de faim.",
+    text: "Apparition, boutiques, personnages, tutoriel. Pas de combat, pas de faim.",
   },
   {
     name: "Monde Build",
     role: "Royaumes",
-    text: "Claims, bases, villages. PvP coupé hors guerre et fenêtre de siège.",
+    text: "Territoires, bases, villages. Combat coupé hors guerre et créneau de siège.",
   },
   {
     name: "Monde Ressources",
     role: "Farm",
-    text: "Mine et récolte. Aucun claim. Reset périodique annoncé.",
+    text: "Mine et récolte. Aucun territoire protégé. Remise à zéro annoncée.",
   },
   {
     name: "Warzone",
     role: "PvP",
-    text: "Combat forcé, minerais rares, casus belli. Pas de claims.",
+    text: "Combat forcé et minerais rares. Un kill peut ouvrir un droit de riposte.",
   },
 ] as const;
 
@@ -34,7 +36,11 @@ export function Mondes() {
           </h2>
           <p className="max-w-2xl text-base leading-relaxed text-steel">
             Java vanilla, Bedrock et le mod Fabric optionnel partagent le même serveur.
-            La minimap officielle reste Java uniquement.
+            La minimap officielle reste Java uniquement.{" "}
+            <Link href="/wiki/saison/mondes" className="text-steel-light underline decoration-iron-line underline-offset-4 hover:text-bone">
+              Détail des quatre mondes
+            </Link>
+            .
           </p>
         </div>
         <div className="reveal reveal-stagger grid gap-4 md:grid-cols-2 xl:grid-cols-4">

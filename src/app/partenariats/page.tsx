@@ -4,15 +4,17 @@ import { Stamp } from "@/components/ui/stamp";
 import { getAlliancesRoster } from "@/server/repo/alliances";
 import { getSessionUser } from "@/server/session";
 import { AlliancesRoster } from "./alliances-roster";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { PartnershipForm } from "./partnership-form";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Partenariats",
   description:
     "Deviens partenaire de CANTALE : serveurs et communautés francophones, créateurs de contenu, événementiel. Visibilité croisée, rôle partenaire et events communs.",
-};
+  path: "/partenariats",
+});
 
 const DISCORD_URL = "https://discord.gg/65a9upGPHx";
 

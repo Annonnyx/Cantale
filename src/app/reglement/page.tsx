@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Stamp } from "@/components/ui/stamp";
+import { publicPageMetadata } from "@/lib/site-seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Règlement",
   description:
     "Le règlement officiel de CANTALE Saison 1 : respect, royaumes, quatre mondes, économie, Couronnes et modération. En jouant, tu l'acceptes dans son intégralité.",
-};
+  path: "/reglement",
+});
 
 type SeverityTone = "ember" | "gold" | "steel";
 

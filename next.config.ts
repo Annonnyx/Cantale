@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "cantale.world" }],
+        destination: "https://www.cantale.world/:path*",
+        permanent: true,
+      },
       { source: "/factions", destination: "/royaumes", permanent: true },
       { source: "/factions/:slug", destination: "/royaumes/:slug", permanent: true },
       { source: "/la-liste", destination: "/saison", permanent: true },

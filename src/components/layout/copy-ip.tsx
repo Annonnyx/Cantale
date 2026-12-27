@@ -1,10 +1,12 @@
 "use client";
 
 import ParticleButton from "@/components/kokonutui/particle-button";
-
-const SERVER_IP = "play.cantale.world";
+import { useLightExperience } from "@/lib/experience";
+import { SERVER_IP } from "@/lib/site-seo";
 
 export function CopyIp({ className = "" }: { className?: string }) {
+  const light = useLightExperience();
+
   return (
     <ParticleButton
       variant="outline"
@@ -12,6 +14,7 @@ export function CopyIp({ className = "" }: { className?: string }) {
       successLabel="Copié"
       errorLabel="Échec"
       successDuration={1600}
+      particles={!light}
       className={`pressable h-auto rounded-none border-iron-line bg-iron px-4 py-2.5 font-tech text-xs tracking-[0.14em] text-bone hover:border-ember hover:bg-iron ${className}`}
       onClick={async () => {
         await navigator.clipboard.writeText(SERVER_IP);

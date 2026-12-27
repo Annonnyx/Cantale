@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { PUBLIC_ITEMS } from "@/lib/items-data";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { ItemsCatalog } from "./items-catalog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Items",
   description:
     "Le catalogue des items forgés de CANTALE : Pickantaxes, Cantaxes, Multi-Cantools, Cantalame et armure du Garde — effets et obtention.",
-};
+  path: "/items",
+});
 
 export default function ItemsPage() {
   return (

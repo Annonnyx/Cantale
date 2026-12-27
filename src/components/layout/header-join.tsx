@@ -1,8 +1,22 @@
 "use client";
 
 import AttractButton from "@/components/kokonutui/attract-button";
+import { useLightExperience } from "@/lib/experience";
 
 export function HeaderJoin() {
+  const light = useLightExperience();
+
+  if (light) {
+    return (
+      <a
+        href="/#rejoindre"
+        className="pressable inline-flex h-auto items-center border border-ember bg-ember px-4 py-2 font-tech text-[11px] uppercase tracking-[0.22em] text-bone hover:bg-ember-glow"
+      >
+        Rejoindre
+      </a>
+    );
+  }
+
   return (
     <AttractButton
       density={0.7}

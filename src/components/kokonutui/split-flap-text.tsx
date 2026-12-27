@@ -27,6 +27,35 @@ const CHARSET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.-/&!?";
 const FLIP = 56;
 /** Tiles start a beat apart, left to right. */
 const STAGGER = 40;
+/** Extra beat after the last tile lands, before the readable hold begins. */
+const SETTLE_PAD = 120;
+/** How long the fully displayed phrase stays readable before the next flip. */
+const DEFAULT_HOLD = 6500;
+
+function drumSteps(from: string, to: string): number {
+  const start = CHARSET.indexOf(from);
+  const end = CHARSET.indexOf(to);
+  if (start < 0 || end < 0 || start === end) {
+    return 0;
+  }
+  return (end - start + CHARSET.length) % CHARSET.length;
+}
+
+/** Time until every tile has landed on `toText`, starting from `fromText`. */
+function boardSettleMs(fromText: string, toText: string): number {
+  const size = Math.max(fromText.length, toText.length);
+  const from = fromText.padEnd(size, " ");
+  const to = toText.padEnd(size, " ");
+  let max = 0;
+  for (let i = 0; i < size; i += 1) {
+    const steps = drumSteps(from[i] ?? " ", to[i] ?? " ");
+    if (steps === 0) {
+      continue;
+    }
+    max = Math.max(max, i * STAGGER + steps * FLIP);
+  }
+  return max === 0 ? 0 : max + SETTLE_PAD;
+}
 
 export interface SplitFlapTextProps
   extends Omit<ComponentProps<"span">, "children"> {
@@ -34,7 +63,10 @@ export interface SplitFlapTextProps
   text?: string;
   /** Lines to cycle through when `text` isn't set. */
   words?: string[];
-  /** Time each word stays up, in ms. */
+  /**
+   * Time the fully displayed phrase stays readable after the flip lands, in ms.
+   * The next cycle waits for the drum to settle, then holds this long.
+   */
   interval?: number;
   /** Tiles always shown, so the board doesn't change width. Defaults to the longest word. */
   length?: number;
@@ -61,6 +93,7 @@ function Half({
 }) {
   return (
     <span
+      aria-hidden="true"
       className={cn(
         "backface-hidden absolute inset-x-0 h-1/2 overflow-hidden bg-inherit",
         half === "top"
@@ -219,7 +252,7 @@ function Tile({
 export default function SplitFlapText({
   text,
   words = ["NOW BOARDING", "GATE 12", "ON TIME", "LAST CALL"],
-  interval = 3800,
+  interval = DEFAULT_HOLD,
   length,
   className,
   tileClassName,
@@ -227,6 +260,9 @@ export default function SplitFlapText({
 }: SplitFlapTextProps) {
   const [index, setIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const cycledRef = useRef(false);
+  const lastWordsKeyRef = useRef(words.join("\0"));
+  const wordsKey = words.join("\0");
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -237,15 +273,29 @@ export default function SplitFlapText({
   }, []);
 
   useEffect(() => {
-    if (text !== undefined || words.length < 2) {
+    const lines = wordsKey.length > 0 ? wordsKey.split("\0") : [];
+    if (text !== undefined || lines.length < 2) {
       return;
     }
-    const id = window.setInterval(
-      () => setIndex((i) => (i + 1) % words.length),
-      interval
+    if (lastWordsKeyRef.current !== wordsKey) {
+      lastWordsKeyRef.current = wordsKey;
+      cycledRef.current = false;
+    }
+    const safeIndex = index % lines.length;
+    const current = clean(lines[safeIndex] ?? "");
+    const previous = clean(
+      lines[(safeIndex - 1 + lines.length) % lines.length] ?? ""
     );
-    return () => window.clearInterval(id);
-  }, [text, words.length, interval]);
+    const settle =
+      cycledRef.current && !reduceMotion
+        ? boardSettleMs(previous, current)
+        : 0;
+    const id = window.setTimeout(() => {
+      cycledRef.current = true;
+      setIndex((i) => (i + 1) % lines.length);
+    }, settle + interval);
+    return () => window.clearTimeout(id);
+  }, [text, wordsKey, index, interval, reduceMotion]);
 
   const value = clean(text ?? words[index % (words.length || 1)] ?? "");
   const size =
@@ -264,13 +314,12 @@ export default function SplitFlapText({
         className
       )}
     >
-      {/* Only announce text the app sets; a board cycling on its own would
-          talk over the reader every few seconds. */}
+      {/* Une seule lecture : les tuiles (deux moitiés chacune) restent décoratives. */}
       <span
         aria-live={text === undefined ? "off" : "polite"}
         className="sr-only"
       >
-        {value}
+        {value.trim()}
       </span>
       {[...padded].map((char, i) => (
         <Tile

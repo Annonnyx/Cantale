@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CONTACT_EMAIL, DISCORD_URL } from "@/lib/site-seo";
 import { CopyIp } from "./copy-ip";
 
 const FOOTER_LINKS = [
@@ -15,6 +16,7 @@ const FOOTER_LINKS = [
   {
     title: "Serveur",
     links: [
+      { href: "/a-propos", label: "À propos" },
       { href: "/royaumes", label: "Royaumes" },
       { href: "/classements", label: "Classements" },
       { href: "/stats", label: "Statistiques" },
@@ -29,7 +31,7 @@ const FOOTER_LINKS = [
       { href: "/recrutement", label: "Recrutement" },
       { href: "/partenariats", label: "Partenariats" },
       { href: "/connexion", label: "Connexion" },
-      { href: "https://discord.gg/65a9upGPHx", label: "Discord", external: true },
+      { href: DISCORD_URL, label: "Discord", external: true },
     ],
   },
   {
@@ -97,8 +99,8 @@ export function SiteFooter() {
             <Link href="/cookies" className="hover:text-bone">
               Cookies
             </Link>
-            <a href="mailto:contact@cantale.fun" className="hover:text-bone">
-              contact@cantale.fun
+            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-bone">
+              {CONTACT_EMAIL}
             </a>
             <span>Non affilié à Mojang ni Microsoft</span>
           </span>

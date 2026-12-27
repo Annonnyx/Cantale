@@ -9,6 +9,7 @@ import SplitText from "@/components/SplitText";
 import Threads from "@/components/Threads";
 import Button4 from "@/components/watermelon/button-4";
 import { PlayerLink } from "@/components/player/player-link";
+import { OriflammeSelect } from "@/components/ui/oriflamme-select";
 import type { StatsPayload } from "@/server/repo/stats";
 import { StatsKpi } from "./stats-kpi";
 import {
@@ -209,24 +210,29 @@ export function StatsDashboard({ data }: { data: StatsPayload }) {
             </FilterChip>
           ))}
         </div>
-        <label className="flex max-w-md flex-col gap-2">
-          <span className="font-tech text-[10px] uppercase tracking-[0.22em] text-steel">Royaume</span>
-          <select
-            value={kingdomId === "tous" ? "tous" : String(kingdomId)}
-            onChange={(event) => {
-              const value = event.target.value;
-              setKingdomId(value === "tous" ? "tous" : Number(value));
-            }}
-            className="border border-iron-line bg-iron-light px-3 py-2 text-sm text-bone"
+        <div className="flex max-w-md flex-col gap-2">
+          <span
+            id="stats-kingdom-label"
+            className="font-tech text-[10px] uppercase tracking-[0.22em] text-steel"
           >
-            <option value="tous">Tous les royaumes</option>
-            {data.kingdoms.list.map((kingdom) => (
-              <option key={kingdom.id} value={kingdom.id}>
-                {kingdom.name} [{kingdom.tag}]
-              </option>
-            ))}
-          </select>
-        </label>
+            Royaume
+          </span>
+          <OriflammeSelect
+            id="stats-kingdom"
+            labelledBy="stats-kingdom-label"
+            value={kingdomId === "tous" ? "tous" : String(kingdomId)}
+            onChange={(next) => {
+              setKingdomId(next === "tous" ? "tous" : Number(next));
+            }}
+            options={[
+              { value: "tous", label: "Tous les royaumes" },
+              ...data.kingdoms.list.map((kingdom) => ({
+                value: String(kingdom.id),
+                label: `${kingdom.name} [${kingdom.tag}]`,
+              })),
+            ]}
+          />
+        </div>
         {period !== "total" && !data.snapshots.available ? (
           <p className="text-sm text-steel">
             Les périodes jour / semaine / mois s&apos;appuient sur les snapshots quotidiens.

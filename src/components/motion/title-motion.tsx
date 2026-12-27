@@ -3,10 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { animate, stagger, splitText } from "animejs";
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+import { isLightExperience } from "@/lib/experience";
 
 function isReactHydrated(node: Element): boolean {
   return Object.getOwnPropertyNames(node).some(
@@ -19,7 +16,7 @@ export function TitleMotion() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (isLightExperience()) return;
 
     let cancelled = false;
     let frame = 0;

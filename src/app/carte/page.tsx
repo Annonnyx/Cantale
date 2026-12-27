@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { mapProviderPublicUrl, mapProviderTileBase } from "@/lib/map-provider";
 import { getMapWarps } from "@/server/repo/map";
 import { canAccessSiteAdmin, getSessionUser } from "@/server/session";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { MapExplorer } from "./map-explorer";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Carte",
   description:
     "La carte des territoires de CANTALE : claims de royaumes, claims renforcés et warps publics sur le relief Squaremap.",
-};
+  path: "/carte",
+});
 
 export default async function CartePage() {
   const warps = await getMapWarps();

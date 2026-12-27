@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getItemBySlug, PUBLIC_ITEMS, CATEGORY_LABELS, RARITY_LABELS, RARITY_STYLES, isDeprecatedItem } from "@/lib/items-data";
+import { publicPageMetadata } from "@/lib/site-seo";
 import { ItemVisual } from "../item-visual";
 
 type Params = { slug: string };
@@ -18,10 +19,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getItemBySlug(slug);
   if (!item || isDeprecatedItem(slug)) return { title: "Item introuvable" };
-  return {
+  return publicPageMetadata({
     title: item.name,
     description: `${item.tagline} — ${RARITY_LABELS[item.rarity]}, ${CATEGORY_LABELS[item.category].toLowerCase()} forgé sur CANTALE.`,
-  };
+    path: `/items/${item.slug}`,
+  });
 }
 
 export default async function ItemDetailPage({

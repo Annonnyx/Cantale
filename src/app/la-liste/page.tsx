@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { publicPageMetadata } from "@/lib/site-seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = publicPageMetadata({
   title: "Saison 1",
   description:
     "Saison 1 de CANTALE : survie et royaumes, respawn libre, quatre mondes, quatre classements. Plus de vies limitées.",
-};
+  path: "/saison",
+});
 
 /**
  * Ancienne route /la-liste — le mémorial des bannis 0 vie n'est plus la vitrine.
@@ -19,7 +21,7 @@ export default function SaisonPage() {
           Saison 1
         </span>
         <h1 className="font-display text-4xl font-semibold leading-[1.05] text-bone sm:text-5xl">
-          Page blanche
+          Saison 1
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-steel">
           La Saison 1 n&apos;est plus un serveur à vies limitées. Le respawn est libre.
