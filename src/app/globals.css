@@ -692,12 +692,13 @@ html.da-banniere .card-soft:hover {
   transform: none;
 }
 
-/* ——— Live : L’Oriflamme — champ d’encre, header sombre, feuillets de vélin ——— */
+/* ——— Live : L’Oriflamme — champ d’encre, header sombre, panneaux d’encre relevée ——— */
 html.da-oriflamme {
   --color-ash: #0a0908;
   --color-ash-deep: #070605;
-  --color-iron: #efe4cc;
-  --color-iron-light: #f7efdc;
+  /* Panneaux un cran plus clairs que le fond, jamais de vélin sur l’encre. */
+  --color-iron: #161310;
+  --color-iron-light: #1f1a15;
   --color-iron-line: #cbb892;
   --color-ember: #9e1b14;
   --color-ember-glow: #c43328;
@@ -705,6 +706,7 @@ html.da-oriflamme {
   --color-steel: #cbb892;
   --color-steel-light: #dcc9a4;
   --color-bone: #f7efdc;
+  --oriflamme-ember-text: #e07058;
   --shadow-rest: 0 8px 0 -5px rgba(158, 27, 20, 0.45);
   --shadow-raised: 0 13px 0 -8px rgba(158, 27, 20, 0.55);
   --shadow-pressed: 0 5px 0 -3px rgba(158, 27, 20, 0.4);
@@ -743,16 +745,6 @@ html.da-oriflamme .hero-keep h1 {
   font-size: clamp(4.5rem, 17vw, 15rem);
 }
 
-html.da-oriflamme :is(.bg-iron, .bg-iron-light, [class*="bg-iron/"]) {
-  --color-bone: #1a140e;
-  --color-steel: #6a5a42;
-  --color-steel-light: #5c5140;
-  --color-ash: #efe4cc;
-  --color-iron-line: #cbb892;
-  --color-ember-glow: #9e1b14;
-  color: #1a140e;
-}
-
 html.da-oriflamme header.site-chrome,
 html.da-oriflamme footer.site-chrome {
   background: #070605;
@@ -762,7 +754,7 @@ html.da-oriflamme footer.site-chrome {
   --color-steel-light: #dcc9a4;
   --color-ash: #0a0908;
   --color-ash-deep: #070605;
-  --color-iron: #141210;
+  --color-iron: #161310;
   --color-iron-line: #3a3228;
   --color-ember: #9e1b14;
   --color-ember-glow: #c43328;
@@ -780,13 +772,13 @@ html.da-oriflamme .cantale-world-map.leaflet-container {
   background: #070605;
 }
 html.da-oriflamme .cantale-world-map .leaflet-bar a {
-  background: #efe4cc;
+  background: #161310;
   border-color: #cbb892;
-  color: #1a140e;
+  color: #f7efdc;
 }
 html.da-oriflamme .cantale-world-map .leaflet-bar a:hover {
-  background: #f7efdc;
-  color: #9e1b14;
+  background: #1f1a15;
+  color: #e07058;
 }
 
 html.da-oriflamme .pressable:hover:not(:disabled),
@@ -798,4 +790,33 @@ html.da-oriflamme .card-soft:hover {
 html.da-oriflamme .card-lift,
 html.da-oriflamme .card-soft {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
+}
+
+/*
+ * Texte braise : assez clair pour l’encre. Les fills `bg-ember` / `bg-ember-glow`
+ * restent sombres pour garder le contraste du libellé bone.
+ * Couche utilities : ne pas écraser hover:text-bone.
+ */
+@layer utilities {
+  html.da-oriflamme .text-ember,
+  html.da-oriflamme .text-ember-glow {
+    color: var(--oriflamme-ember-text);
+  }
+
+  html.da-oriflamme .text-ember-glow\/80 {
+    color: color-mix(in srgb, var(--oriflamme-ember-text) 80%, transparent);
+  }
+
+  html.da-oriflamme .text-ember-glow\/70 {
+    color: color-mix(in srgb, var(--oriflamme-ember-text) 70%, transparent);
+  }
+
+  html.da-oriflamme .hover\:text-ember-glow:hover {
+    color: var(--oriflamme-ember-text);
+  }
+
+  html.da-oriflamme .hover\:text-bone:hover,
+  html.da-oriflamme .group:hover .group-hover\:text-bone {
+    color: var(--color-bone);
+  }
 }

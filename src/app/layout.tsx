@@ -7,7 +7,6 @@ import { CookieNotice } from "@/components/legal/cookie-notice";
 import { RevealObserver } from "@/components/ui/reveal-observer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { PressMotion } from "@/components/motion/press-motion";
-import { TitleMotion } from "@/components/motion/title-motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <ScrollStability />
         <RevealObserver />
-        <TitleMotion />
         <PressMotion />
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>

@@ -28,7 +28,7 @@ function Board({
   children: ReactNode;
 }) {
   const p = da.palette;
-  const vellumChrome = da.id === "banniere" || da.id === "oriflamme";
+  const vellumChrome = da.id === "banniere";
   const chrome = vellumChrome ? p.surfaceRaised : p.fg;
   const chromeMuted = vellumChrome ? p.line : p.muted;
   const style = {
@@ -435,7 +435,8 @@ function LegacySpecimen({ da }: { da: DaExample }) {
 
 function EvolvedSpecimen({ da }: { da: DaExample }) {
   const p = da.palette;
-  const vellum = da.family === "oriflamme";
+  /* Vélin clair : réservé à La Bannière. L’Oriflamme live reste sombre. */
+  const vellum = da.id === "banniere";
   const gazette = da.family === "gazette";
   const mondes = da.family === "mondes";
   const panelFg = vellum ? p.ink : p.fg;
