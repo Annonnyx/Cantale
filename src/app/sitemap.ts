@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ITEMS } from "@/lib/items-data";
+import { PUBLIC_ITEMS } from "@/lib/items-data";
 import { getAllArticles, getArticleHref, WIKI_CATEGORIES } from "@/lib/wiki-content";
 
 const BASE_URL = "https://cantale.world";
@@ -20,13 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", "weekly", 1),
     entry("/items", "weekly", 0.8),
     entry("/wiki", "weekly", 0.8),
-    entry("/factions", "daily", 0.8),
+    entry("/royaumes", "daily", 0.8),
     entry("/classements", "daily", 0.7),
     entry("/stats", "hourly", 0.7),
     entry("/carte", "hourly", 0.7),
     entry("/chat", "hourly", 0.7),
     entry("/vote", "weekly", 0.7),
-    entry("/la-liste", "daily", 0.6),
+    entry("/saison", "daily", 0.6),
     entry("/boutique", "weekly", 0.6),
     entry("/reglement", "monthly", 0.6),
     entry("/mentions-legales", "yearly", 0.3),
@@ -36,6 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/partenariats", "monthly", 0.5),
     ...WIKI_CATEGORIES.map((category) => entry(`/wiki/${category.slug}`, "monthly", 0.6)),
     ...getAllArticles().map((ref) => entry(getArticleHref(ref), "monthly", 0.7)),
-    ...ITEMS.map((item) => entry(`/items/${item.slug}`, "monthly", 0.7)),
+    ...PUBLIC_ITEMS.map((item) => entry(`/items/${item.slug}`, "monthly", 0.7)),
   ];
 }

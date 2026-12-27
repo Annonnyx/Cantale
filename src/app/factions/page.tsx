@@ -7,14 +7,13 @@ import { Stamp } from "@/components/ui/stamp";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Factions",
+  title: "Royaumes",
   description:
-    "L'annuaire des factions de CANTALE : puissance, membres, claims et Cantox. Les camps qui se disputent le serveur, gravés dans le registre.",
+    "L'annuaire des royaumes de CANTALE : membres, claims et Cantox. Les camps de la Saison 1, gravés dans le registre.",
 };
 
 /** Tri demandé dans l'URL (?tri=) → tri SQL whitelisté du repo. */
 const SORT_OPTIONS = [
-  { param: "power", sort: "power", label: "Puissance" },
   { param: "membres", sort: "members", label: "Membres" },
   { param: "cantox", sort: "balance", label: "Cantox" },
   { param: "claims", sort: "claims", label: "Claims" },
@@ -24,7 +23,7 @@ const SORT_OPTIONS = [
 const NUMBER_FORMATTER = new Intl.NumberFormat("fr-FR");
 
 /** Slug d'URL : cohérent avec la normalisation de getFactionBySlug. */
-function factionSlug(name: string): string {
+function kingdomSlug(name: string): string {
   return encodeURIComponent(name.toLowerCase().replace(/\s+/g, "-"));
 }
 
@@ -37,7 +36,7 @@ function StatCell({ label, value }: { label: string; value: string }) {
   );
 }
 
-function FactionCard({
+function KingdomCard({
   faction,
   settings,
 }: {
@@ -49,7 +48,7 @@ function FactionCard({
 
   return (
     <Link
-      href={`/factions/${factionSlug(faction.name)}`}
+      href={`/royaumes/${kingdomSlug(faction.name)}`}
       className="card-lift group relative flex flex-col gap-5 border border-iron-line bg-iron p-6 hover:border-ember"
     >
       <div className="flex items-start justify-between gap-4">
@@ -75,7 +74,7 @@ function FactionCard({
       )}
 
       <dl className="mt-auto grid grid-cols-2 gap-x-4 gap-y-3 border-t border-iron-line/60 pt-4 sm:grid-cols-4">
-        <StatCell label="Puissance" value={NUMBER_FORMATTER.format(faction.power)} />
+        <StatCell label="Prestige" value="—" />
         <StatCell label="Membres" value={String(faction.memberCount)} />
         <StatCell label="Claims" value={String(faction.claimCount)} />
         <StatCell label="Cantox" value={NUMBER_FORMATTER.format(faction.balance)} />
@@ -84,7 +83,7 @@ function FactionCard({
   );
 }
 
-export default async function FactionsPage({
+export default async function KingdomsPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -109,21 +108,21 @@ export default async function FactionsPage({
     <main className="mx-auto w-full max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <header className="flex flex-col gap-4 pb-14">
         <span className="font-tech text-[10px] uppercase tracking-[0.3em] text-ember-glow">
-          Le registre des camps
+          Le registre des royaumes
         </span>
         <h1 className="font-display text-4xl font-semibold leading-[1.05] text-bone sm:text-5xl">
-          Factions
+          Royaumes
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-steel">
-          Chaque faction gravée ici pèse sur le serveur : sa puissance, ses terres, ses
-          Cantox. Certaines recrutent — les autres se gardent. Le registre ne fait que
-          constater.
+          Chaque royaume gravé ici pèse sur la saison : ses terres, ses membres, ses
+          Cantox. Le prestige collectif remplace l&apos;ancien pouvoir — il s&apos;affichera
+          dès que le registre Saison 1 le consignera. Certaines bannières recrutent.
         </p>
       </header>
 
       {factions !== null && factions.length > 0 ? (
         <>
-          <nav aria-label="Trier les factions" className="pb-8">
+          <nav aria-label="Trier les royaumes" className="pb-8">
             <span className="mb-3 block font-tech text-[10px] uppercase tracking-[0.24em] text-steel">
               Ordre du registre
             </span>
@@ -131,7 +130,7 @@ export default async function FactionsPage({
               {SORT_OPTIONS.map((option) => (
                 <Link
                   key={option.param}
-                  href={`/factions?tri=${option.param}`}
+                  href={`/royaumes?tri=${option.param}`}
                   aria-current={option.param === current.param ? "true" : undefined}
                   className={`chip border px-3 py-1.5 font-tech text-[10px] uppercase tracking-[0.2em] ${
                     option.param === current.param
@@ -147,7 +146,7 @@ export default async function FactionsPage({
 
           <div className="reveal reveal-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {factions.map((faction) => (
-              <FactionCard
+              <KingdomCard
                 key={faction.id}
                 faction={faction}
                 settings={settingsMap.get(faction.id)}
@@ -161,9 +160,9 @@ export default async function FactionsPage({
             Le registre est muet pour l&apos;instant.
           </p>
           <p className="max-w-xl text-sm leading-relaxed text-steel">
-            Aucune faction ne peut être lue — les archives ne répondent pas, ou aucun
-            camp n&apos;a encore été fondé. Reviens plus tard : sur CANTALE, le vide ne
-            dure jamais longtemps.
+            Aucun royaume ne peut être lu — les archives ne répondent pas, ou aucun
+            camp n&apos;a encore été fondé. La Saison 1 part d&apos;une page blanche :
+            le premier royaume s&apos;écrit à deux joueurs.
           </p>
         </div>
       )}

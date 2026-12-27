@@ -15,12 +15,10 @@ import {
 import {
   defaultFactionSettings,
   getFactionSettings,
-  getLivesByUuids,
 } from "@/server/repo/faction-settings";
 import { minecraftAvatarUrl } from "@/lib/minecraft-skin";
 import { listPendingByFaction } from "@/server/repo/faction-actions";
 import { getSessionIdentity } from "@/server/session";
-import { LifeNotches } from "@/components/ui/life-notches";
 import { Stamp } from "@/components/ui/stamp";
 import { PlayerLink } from "@/components/player/player-link";
 import { ApplyForm } from "./apply-form";
@@ -37,16 +35,16 @@ export async function generateMetadata({ params }: FactionPageProps): Promise<Me
   const faction = await getFactionBySlug(slug).catch(() => null);
   if (!faction) return {};
   return {
-    title: `Factions — ${faction.name}`,
+    title: `Royaumes — ${faction.name}`,
     description:
       faction.description ??
-      `La faction ${faction.name} [${faction.tag}] sur CANTALE : effectif, puissance, claims et Cantox.`,
+      `Le royaume ${faction.name} [${faction.tag}] sur CANTALE : effectif, claims et Cantox.`,
   };
 }
 
 /** Grades : symbole + label texte, jamais la couleur seule. */
 const RANK_DISPLAY: Record<FactionRank, { symbol: string; label: string; className: string }> = {
-  LEADER: { symbol: "★", label: "Leader", className: "text-gold" },
+  LEADER: { symbol: "★", label: "Chef", className: "text-gold" },
   OFFICER: { symbol: "◆", label: "Officier", className: "text-ember-glow" },
   VETERAN: { symbol: "◆", label: "Vétéran", className: "text-ember-glow/70" },
   MEMBER: { symbol: "●", label: "Membre", className: "text-bone" },
@@ -71,10 +69,6 @@ function avatarUrl(uuid: string): string {
   return minecraftAvatarUrl(uuid, 64);
 }
 
-function clampLives(lives: number): 0 | 1 | 2 | 3 {
-  return Math.max(0, Math.min(3, Math.floor(lives))) as 0 | 1 | 2 | 3;
-}
-
 function StatCell({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 bg-iron px-4 py-3.5">
@@ -84,7 +78,7 @@ function StatCell({ label, value }: { label: string; value: string }) {
   );
 }
 
-function MemberRow({ member, lives }: { member: FactionMember; lives: number | undefined }) {
+function MemberRow({ member }: { member: FactionMember }) {
   const rank = RANK_DISPLAY[member.rank];
   return (
     <li className="flex items-center gap-4 border border-iron-line bg-iron px-4 py-3.5">
@@ -118,11 +112,6 @@ function MemberRow({ member, lives }: { member: FactionMember; lives: number | u
       <span className="hidden font-tech text-[10px] uppercase tracking-[0.18em] text-steel sm:block">
         {member.joinedAt > 0 ? `Depuis le ${formatDate(member.joinedAt)}` : "—"}
       </span>
-      {lives === undefined ? (
-        <span className="font-tech text-[10px] uppercase tracking-[0.18em] text-steel/60">—</span>
-      ) : (
-        <LifeNotches lives={clampLives(lives)} size="sm" />
-      )}
     </li>
   );
 }
@@ -130,9 +119,8 @@ function MemberRow({ member, lives }: { member: FactionMember; lives: number | u
 export default async function FactionPage({ params }: FactionPageProps) {
   const { slug } = await params;
 
-  // Base injoignable → page gracieuse (jamais de 404 ambigu) ; faction absente
-  // → 404 propre. Une faction /f secret a sa page publique normale — seuls
-  // ses claims sont masqués (sur /carte, cf. repo/map.ts).
+  // Base injoignable → page gracieuse (jamais de 404 ambigu) ; royaume absent
+  // → 404 propre.
   let faction: FactionSummary | null = null;
   let available = true;
   try {
@@ -149,7 +137,7 @@ export default async function FactionPage({ params }: FactionPageProps) {
             Les archives ne répondent pas.
           </p>
           <p className="max-w-xl text-sm leading-relaxed text-steel">
-            Le registre des factions est injoignable pour l&apos;instant. Recharge la
+            Le registre des royaumes est injoignable pour l&apos;instant. Recharge la
             page dans un instant — rien n&apos;est perdu, seulement indisponible.
           </p>
         </div>
@@ -164,10 +152,6 @@ export default async function FactionPage({ params }: FactionPageProps) {
     getFactionSettings(faction.id).catch(() => defaultFactionSettings(faction.id)),
     getSessionIdentity().catch(() => null),
   ]);
-
-  const livesMap = await getLivesByUuids(roster.map((member) => member.uuid)).catch(
-    () => ({}) as Record<string, number>,
-  );
 
   // Vérification DB fraîche de l'appartenance (le rôle Discord seul ne suffit pas).
   // "error" → on masque le bouton par prudence.
@@ -190,7 +174,7 @@ export default async function FactionPage({ params }: FactionPageProps) {
   const description =
     settings.customDescription?.trim() ||
     faction.description?.trim() ||
-    "Cette faction n'a pas encore dicté sa parole au registre.";
+    "Ce royaume n'a pas encore dicté sa parole au registre.";
 
   const slugParam = encodeURIComponent(faction.name.toLowerCase().replace(/\s+/g, "-"));
 
@@ -198,17 +182,17 @@ export default async function FactionPage({ params }: FactionPageProps) {
     <main className="mx-auto w-full max-w-7xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <nav aria-label="Fil d'Ariane" className="pb-8">
         <Link
-          href="/factions"
+          href="/royaumes"
           className="font-tech text-[10px] uppercase tracking-[0.25em] text-steel transition-colors hover:text-bone"
         >
-          ← Factions
+          ← Royaumes
         </Link>
       </nav>
 
       <header className="flex flex-col gap-5 pb-12">
         <div className="flex flex-wrap items-center gap-4">
           <span className="font-tech text-[10px] uppercase tracking-[0.3em] text-ember-glow">
-            Faction [{faction.tag}]
+            Royaume [{faction.tag}]
           </span>
           {settings.recruitmentOpen ? (
             <Stamp tone="ember">Recrute</Stamp>
@@ -227,15 +211,19 @@ export default async function FactionPage({ params }: FactionPageProps) {
         </p>
       </header>
 
-      <section aria-label="Statistiques de la faction" className="pb-14">
+      <section aria-label="Statistiques du royaume" className="pb-14">
         <dl className="grid grid-cols-2 gap-px border border-iron-line bg-iron-line sm:grid-cols-3 lg:grid-cols-6">
-          <StatCell label="Puissance" value={NUMBER_FORMATTER.format(faction.power)} />
+          <StatCell label="Prestige" value="—" />
           <StatCell label="Membres" value={String(faction.memberCount)} />
           <StatCell label="Claims" value={String(faction.claimCount)} />
           <StatCell label="Cantox" value={NUMBER_FORMATTER.format(faction.balance)} />
-          <StatCell label="Créée le" value={formatDate(faction.createdAt)} />
+          <StatCell label="Créé le" value={formatDate(faction.createdAt)} />
           <StatCell label="Tag" value={faction.tag} />
         </dl>
+        <p className="mt-4 text-sm leading-relaxed text-steel">
+          Le prestige de royaume et la diplomatie Saison 1 seront consignés ici dès
+          que le plugin les publiera. En attendant, le registre n&apos;invente aucun score.
+        </p>
       </section>
 
       {canApply && (
@@ -254,7 +242,7 @@ export default async function FactionPage({ params }: FactionPageProps) {
         {roster.length > 0 ? (
           <ul className="mt-8 flex flex-col gap-2">
             {roster.map((member) => (
-              <MemberRow key={member.uuid} member={member} lives={livesMap[member.uuid]} />
+              <MemberRow key={member.uuid} member={member} />
             ))}
           </ul>
         ) : (
@@ -265,7 +253,7 @@ export default async function FactionPage({ params }: FactionPageProps) {
       </section>
 
       {isLeader && (
-        <section aria-label="Panneau du leader" className="border-t border-iron-line/60 pt-14">
+        <section aria-label="Panneau du chef" className="border-t border-iron-line/60 pt-14">
           <LeaderPanel
             slug={slugParam}
             initialRecruitmentOpen={settings.recruitmentOpen}

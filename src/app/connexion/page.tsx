@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getSessionUser, type SessionUser } from "@/server/session";
 import { getPlayerByUuid, type Player } from "@/server/repo/players";
 import { getFactionByMemberUuid } from "@/server/repo/factions";
-import { LifeNotches } from "@/components/ui/life-notches";
 import { Stamp } from "@/components/ui/stamp";
 import { SkinViewer } from "@/components/profile/skin-viewer";
 
@@ -17,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: identified ? "Profil" : "Connexion",
     description: identified
-      ? "Profil joueur CANTALE — statistiques, vies, faction."
+      ? "Profil joueur CANTALE — statistiques et royaume."
       : "Connecte-toi avec Discord pour retrouver ton profil CANTALE.",
     robots: { index: false, follow: false },
   };
@@ -95,15 +94,15 @@ function AnonymousView({ erreur }: { erreur: string | undefined }) {
           {[
             {
               title: "Ton profil joueur",
-              text: "Skin 3D, vies restantes, statistiques et Cantox, directement issus du serveur.",
+              text: "Skin 3D, statistiques et Cantox, directement issus du serveur.",
             },
             {
               title: "Ta position dans les classements",
-              text: "Retrouve ta place dans le registre des kills, du temps de jeu et des richesses.",
+              text: "Retrouve ta place dans les quatre classements de royaume : PvP, Build, Économie, Events.",
             },
             {
-              title: "Les candidatures de faction",
-              text: "Compte lié obligatoire pour postuler ou gérer ta faction en ligne.",
+              title: "Les candidatures de royaume",
+              text: "Compte lié obligatoire pour postuler ou gérer ton royaume en ligne.",
             },
           ].map((item) => (
             <li key={item.title} className="flex flex-col gap-1 border-l-2 border-ember/60 pl-4">
@@ -218,12 +217,12 @@ function RoleStamps({ user }: { user: SessionUser }) {
       {user.capabilities.isDirection && <Stamp tone="gold">Direction</Stamp>}
       {user.capabilities.isLeader && (
         <Stamp tone="ember" rotation={1.5}>
-          Leader
+          Chef
         </Stamp>
       )}
       {user.capabilities.hasFaction && (
         <Stamp tone="steel" rotation={2}>
-          Faction
+          Royaume
         </Stamp>
       )}
       <Stamp tone="ember" rotation={-1}>
@@ -264,7 +263,6 @@ async function ProfileView({ user }: { user: SessionUser }) {
   ]);
 
   const username = player?.username ?? user.mc?.username ?? "Inconnu";
-  const lives = Math.max(0, Math.min(3, player?.lives ?? 0)) as 0 | 1 | 2 | 3;
   const factionSlug = faction
     ? faction.name.toLowerCase().replace(/\s+/g, "-")
     : null;
@@ -290,15 +288,6 @@ async function ProfileView({ user }: { user: SessionUser }) {
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <div className="flex flex-col gap-4">
           <SkinViewer uuid={uuid} username={username} />
-          <div className="flex flex-col gap-3 border border-iron-line bg-iron p-5">
-            <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-steel">
-              Vies restantes
-            </span>
-            <LifeNotches lives={lives} />
-            <span className="font-tech text-[10px] uppercase tracking-[0.22em] text-steel">
-              {lives === 0 ? "Banni — La Liste" : `${lives}/3 — en vie`}
-            </span>
-          </div>
         </div>
 
         <div className="flex flex-col gap-6">
@@ -325,7 +314,7 @@ async function ProfileView({ user }: { user: SessionUser }) {
           {faction && factionSlug ? (
             <div className="flex flex-col gap-3 border border-iron-line bg-iron p-5">
               <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-steel">
-                Faction actuelle
+                Royaume actuel
               </span>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-display text-2xl font-semibold text-bone">
@@ -336,7 +325,7 @@ async function ProfileView({ user }: { user: SessionUser }) {
                 </span>
               </div>
               <Link
-                href={`/factions/${factionSlug}`}
+                href={`/royaumes/${factionSlug}`}
                 className="font-tech text-[10px] uppercase tracking-[0.25em] text-ember-glow transition-colors hover:text-bone"
               >
                 Voir la fiche →
@@ -345,23 +334,23 @@ async function ProfileView({ user }: { user: SessionUser }) {
           ) : (
             <div className="flex flex-col gap-2 border border-iron-line bg-iron p-5">
               <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-steel">
-                Faction actuelle
+                Royaume actuel
               </span>
-              <p className="text-sm text-steel">Aucune faction — le registre attend ton nom.</p>
+              <p className="text-sm text-steel">Aucun royaume — le registre attend ton nom.</p>
             </div>
           )}
 
           {user.tier === "leader" && (
             <div className="flex flex-col gap-4 border border-gold/50 bg-iron p-5">
               <span className="font-tech text-[10px] uppercase tracking-[0.24em] text-gold">
-                Panneau de gestion de faction
+                Panneau de gestion de royaume
               </span>
               <p className="text-sm leading-relaxed text-steel">
-                Tu portes le rôle leader. Gère ta faction, ses membres et ses prétentions
+                Tu portes le rôle chef. Gère ton royaume, ses membres et ses prétentions
                 depuis l&apos;espace dédié.
               </p>
               <Link
-                href="/factions"
+                href="/royaumes"
                 className="inline-block self-start border border-gold px-4 py-2 font-tech text-[11px] uppercase tracking-[0.22em] text-gold transition-colors hover:bg-gold hover:text-ash"
               >
                 Ouvrir le panneau

@@ -8,17 +8,17 @@ import {
   getDeathsRecord,
   getGlobalCounters,
   getKillStreakRecord,
-  getLivesDistribution,
   type LivesDistribution,
 } from "@/server/repo/leaderboards";
 import { PlayerLink } from "@/components/player/player-link";
+import { StatsCharts } from "./stats-charts";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Statistiques",
   description:
-    "Les chiffres officiels de CANTALE en temps réel — joueurs en ligne, Cantox en circulation, vies restantes, votes, primes et records du registre.",
+    "Les chiffres officiels de CANTALE en temps réel — joueurs en ligne, Cantox en circulation, votes, primes et records du registre.",
 };
 
 /** Chaque lecture est isolée : une base injoignable éteint un widget, pas la page. */
@@ -74,7 +74,7 @@ function Unavailable({ note = "Archive muette" }: { note?: string }) {
 }
 
 export default async function StatsPage() {
-  const [status, counters, totalVotes, bounties, topPlaytime, topCantox, livesDist, streakRecord, deathsRecord] =
+  const [status, counters, totalVotes, bounties, topPlaytime, topCantox, streakRecord, deathsRecord] =
     await Promise.all([
       safe(() => getServerStatus()),
       safe(() => getGlobalCounters()),
@@ -82,7 +82,6 @@ export default async function StatsPage() {
       safe(() => getActiveBounties()),
       safe(() => getTopPlayers("playtime", 10)),
       safe(() => getTopPlayers("balance", 10)),
-      safe(() => getLivesDistribution()),
       safe(() => getKillStreakRecord()),
       safe(() => getDeathsRecord()),
     ]);
@@ -108,13 +107,6 @@ export default async function StatsPage() {
       label: "Cantox en circulation",
       available: counters !== null,
       value: counters ? formatNumber(counters.cantoxInCirculation) : null,
-      suffix: null,
-      suffixInline: false,
-    },
-    {
-      label: "Vies en circulation",
-      available: counters !== null,
-      value: counters ? formatNumber(counters.livesInCirculation) : null,
       suffix: null,
       suffixInline: false,
     },
@@ -145,13 +137,13 @@ export default async function StatsPage() {
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-steel">
           Le pouls du serveur, relevé à l&apos;instant où tu lis ces lignes : la richesse
-          en circulation, les vies encore debout, les heures accumulées. Le registre
-          ne triche pas — il compte.
+          en circulation, les heures accumulées, les primes. Le registre
+          ne triche pas — il compte. Les vies ne font plus partie de la Saison 1.
         </p>
       </header>
 
       <Section kicker="01 — Temps réel" title="Le pouls du serveur">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {liveCounters.map((counter) => (
             <div
               key={counter.label}
@@ -189,21 +181,15 @@ export default async function StatsPage() {
       </Section>
 
       <Section kicker="02 — Graphiques" title="Les chiffres du registre">
-        <div className="grid gap-4 lg:grid-cols-2">
-          <TopTenChart
-            title="Temps de jeu"
-            rows={topPlaytime}
-            read={(player) => player.playtime}
-            format={formatPlaytime}
-          />
-          <TopTenChart
-            title="Cantox"
-            rows={topCantox}
-            read={(player) => player.balance}
-            format={formatNumber}
-          />
-          <LivesChart distribution={livesDist} />
-        </div>
+        <StatsCharts
+          playtime={
+            topPlaytime?.map((player) => ({ username: player.username, value: player.playtime })) ??
+            null
+          }
+          cantox={
+            topCantox?.map((player) => ({ username: player.username, value: player.balance })) ?? null
+          }
+        />
       </Section>
 
       <Section kicker="03 — Records" title="Les limites du registre">

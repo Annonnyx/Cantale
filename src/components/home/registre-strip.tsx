@@ -1,32 +1,15 @@
-const ITEMS = [
-  "play.cantale.world",
-  "3 vies",
-  "PvP factions",
-  "Cantox",
-  "Zones contestées",
-  "Items forgés",
-  "Primes wanted",
-  "Caisses de clés",
-];
+"use client";
+
+import SplitFlapText from "@/components/kokonutui/split-flap-text";
 
 export function RegistreStrip() {
-  const row = [...ITEMS, ...ITEMS];
   return (
-    <div
-      aria-hidden
-      className="overflow-hidden border-y border-iron-line/60 bg-ash-deep py-3"
-    >
-      <div className="marquee-track flex w-max items-center gap-8 whitespace-nowrap">
-        {row.map((item, i) => (
-          <span
-            key={i}
-            className="flex items-center gap-8 font-tech text-[10px] uppercase tracking-[0.3em] text-steel"
-          >
-            {item}
-            <span className="text-ember">◆</span>
-          </span>
-        ))}
-      </div>
+    <div className="flex justify-center overflow-hidden border-y border-iron-line/60 bg-ash-deep px-4 py-5">
+      <SplitFlapText
+        words={["PLAY.CANTALE.WORLD", "SAISON 1", "ROYAUMES", "BUILD PVP FARM", "WARZONE", "COURONNES"]}
+        className="text-bone"
+        tileClassName="bg-ash text-bone"
+      />
     </div>
   );
 }

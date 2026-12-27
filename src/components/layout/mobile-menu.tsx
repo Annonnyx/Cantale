@@ -37,7 +37,7 @@ export function MobileMenu({
       {open && (
         <nav
           aria-label="Navigation"
-          className="menu-panel absolute inset-x-0 top-16 border-b border-iron-line bg-ash-deep/95 backdrop-blur-md"
+          className="menu-panel absolute inset-x-0 top-[4.3rem] border-b border-iron-line bg-ash-deep/95 backdrop-blur-md"
         >
           <ul className="flex flex-col px-6 py-4">
             {links.map((link) => (

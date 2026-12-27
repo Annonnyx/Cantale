@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { ITEMS } from "@/lib/items-data";
+import { PUBLIC_ITEMS } from "@/lib/items-data";
 import { ItemsCatalog } from "./items-catalog";
 
 export const metadata: Metadata = {
   title: "Items",
   description:
-    "Le catalogue des items forgés de CANTALE : Pickantaxes, Cantaxes, Multi-Cantools, Cantalame, Vies, runes et armure du Garde — effets et obtention.",
+    "Le catalogue des items forgés de CANTALE : Pickantaxes, Cantaxes, Multi-Cantools, Cantalame et armure du Garde — effets et obtention.",
 };
 
 export default function ItemsPage() {
@@ -20,12 +20,12 @@ export default function ItemsPage() {
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-steel">
           Ces artefacts n&apos;existent que sur CANTALE. Aucun ne se crafte : ils se gagnent
-          dans les caisses, au fil des grades ou lors d&apos;événements — et ils changent
-          l&apos;équilibre d&apos;un fight comme d&apos;un chantier.
+          dans les caisses, à l&apos;hôtel des ventes, par échange ou lors d&apos;événements — et ils
+          changent l&apos;équilibre d&apos;un fight comme d&apos;un chantier.
         </p>
       </header>
 
-      <ItemsCatalog items={ITEMS} />
+      <ItemsCatalog items={PUBLIC_ITEMS} />
     </main>
   );
 }

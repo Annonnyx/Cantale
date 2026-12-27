@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { AuthEntry } from "./auth-entry";
+import { HeaderJoin } from "./header-join";
 import { LiveCounter } from "./live-counter";
 import { MobileMenu } from "./mobile-menu";
 
 const NAV_LINKS = [
   { href: "/items", label: "Items" },
-  { href: "/factions", label: "Factions" },
+  { href: "/royaumes", label: "Royaumes" },
   { href: "/classements", label: "Classements" },
   { href: "/carte", label: "Carte" },
   { href: "/chat", label: "Chat" },
@@ -20,12 +21,13 @@ const EXTRA_LINKS = [
   { href: "/reglement", label: "Règlement" },
   { href: "/boutique", label: "Boutique" },
   { href: "/stats", label: "Statistiques" },
-  { href: "/la-liste", label: "La Liste" },
+  { href: "/saison", label: "Saison 1" },
 ];
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-iron-line/40 bg-ash/80 backdrop-blur-md">
+    <header className="site-chrome fixed inset-x-0 top-0 z-50 border-b border-iron-line/40 bg-ash-deep/95 backdrop-blur-md">
+      <div aria-hidden className="h-[5px] w-full bg-ember" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
@@ -34,17 +36,26 @@ export function SiteHeader() {
           CANTALE
         </Link>
 
+        <nav aria-label="Principal" className="hidden items-center gap-5 xl:flex">
+          {NAV_LINKS.slice(0, 6).map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="nav-link font-tech text-[11px] uppercase tracking-[0.22em] text-steel-light hover:text-bone"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="flex items-center gap-4">
           <LiveCounter />
           <span className="hidden lg:inline-block">
             <AuthEntry />
           </span>
-          <Link
-            href="/#rejoindre"
-            className="pressable hidden border border-ember px-4 py-2 font-tech text-[11px] uppercase tracking-[0.22em] text-ember-glow hover:bg-ember hover:text-bone sm:inline-block"
-          >
-            Rejoindre
-          </Link>
+          <span className="hidden sm:inline-flex">
+            <HeaderJoin />
+          </span>
           <MobileMenu
             links={NAV_LINKS}
             extraLinks={EXTRA_LINKS}

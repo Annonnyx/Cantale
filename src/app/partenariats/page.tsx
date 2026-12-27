@@ -41,7 +41,7 @@ const PARTNER_TYPES: PartnerType[] = [
     stampLabel: "Créateur",
     title: "Créateurs de contenu",
     description:
-      "YouTube, Twitch, TikTok : viens raconter tes trois vies, tes sièges et tes trahisons. Cantale est un terrain de jeu taillé pour les récits tendus.",
+      "YouTube, Twitch, TikTok : viens raconter tes sièges, tes builds et tes saisons. Cantale est un terrain de jeu taillé pour les récits de royaume.",
     points: ["Accès anticipé aux nouveautés", "Items de tournage et cadre dédié", "Mise en avant de tes contenus"],
   },
   {
@@ -50,7 +50,7 @@ const PARTNER_TYPES: PartnerType[] = [
     stampLabel: "Event",
     title: "Événementiel",
     description:
-      "Tournois PvP, guerres de factions scénarisées, events caritatifs : on co-organise et on fournit le terrain, l'infra et la communication.",
+      "Tournois PvP, guerres de royaumes scénarisées, events caritatifs : on co-organise et on fournit le terrain, l'infra et la communication.",
     points: ["Co-organisation avec le staff", "Serveur et configuration dédiés", "Communication conjointe"],
   },
 ];
@@ -64,7 +64,7 @@ const CONDITIONS: Condition[] = [
   {
     title: "Univers compatible",
     description:
-      "Cantale est un serveur PvP factions hardcore avec trois vies. Ton contenu ou ta communauté doit coller à un univers compétitif et exigeant.",
+      "Cantale est un serveur survie et royaumes, chill-compétitif. Ton contenu ou ta communauté doit coller à un univers build, PvP et farm.",
   },
   {
     title: "Audience francophone",
@@ -107,7 +107,7 @@ const PERKS: Perk[] = [
   {
     title: "Events croisés",
     description:
-      "Co-organisation d'événements : tournois communs, affrontements amicaux entre factions, opérations spéciales médiatisées.",
+      "Co-organisation d'événements : tournois communs, affrontements amicaux entre royaumes, opérations spéciales médiatisées.",
   },
 ];
 
