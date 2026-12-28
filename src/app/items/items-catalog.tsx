@@ -43,7 +43,7 @@ export function ItemsCatalog({ items }: { items: CatalogItem[] }) {
     setRarity("");
   };
   return (
-    <section aria-label="Catalogue" className="mt-7">
+    <section id="objets" aria-label="Objets" className="mt-7 scroll-mt-24">
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex min-h-12 basis-full items-center gap-3 border border-iron-line/30 bg-iron px-4 focus-within:border-gold lg:order-2 lg:ml-auto lg:basis-72">
           <Search size={18} aria-hidden className="shrink-0 text-steel" />

@@ -57,7 +57,7 @@ export default async function ItemDetailPage({ params }: { params: Promise<Param
         aria-label="Fil d’Ariane"
         className="mb-6 flex flex-wrap items-center justify-between gap-3 text-steel-light"
       >
-        <Link href="/items" className="hover:text-gold">
+        <Link href="/wiki/items#objets" className="hover:text-gold">
           ← Tous les items
         </Link>
         <Link href={`/wiki/items/${guide}`} className="text-gold hover:underline">

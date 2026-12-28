@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { WIKI_CATEGORIES, getAllArticles, getFeaturedArticles } from "@/lib/wiki-content";
 import { publicPageMetadata } from "@/lib/site-seo";
-import { GuideHero, GuideLink, Pixel } from "./illustrations";
+import { GuideHero, GuideLink } from "./illustrations";
 import { WikiSearch } from "./wiki-search";
 
 export const metadata: Metadata = publicPageMetadata({
@@ -29,34 +29,16 @@ export default function WikiPage() {
           <Link className="hover:underline" href="/wiki/royaumes/creer-gerer-royaume">
             Créer un royaume
           </Link>
-          <Link className="hover:underline" href="/items">
-            Voir les items →
-          </Link>
         </nav>
       </GuideHero>
       <section aria-labelledby="wiki-categories" className="py-10">
         <h2 id="wiki-categories" className="mb-5 font-display text-3xl font-semibold">
           Explorer par thème
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {WIKI_CATEGORIES.map((category) => (
             <GuideLink key={category.slug} category={category} />
           ))}
-          <Link
-            className="flex items-center gap-5 border border-gold/40 bg-linear-to-r from-[#342011] to-iron p-5 hover:border-gold"
-            href="/items"
-          >
-            <Pixel name="pickantaxe_diamond" size={64} />
-            <span className="flex flex-col gap-1">
-              <span className="font-tech text-xs uppercase tracking-widest text-gold">
-                Catalogue
-              </span>
-              <span className="font-display text-xl font-semibold">Les items en images →</span>
-              <span className="text-sm text-steel-light">
-                Compare les matériaux et teste les zones de minage.
-              </span>
-            </span>
-          </Link>
         </div>
       </section>
       <section aria-labelledby="wiki-featured">

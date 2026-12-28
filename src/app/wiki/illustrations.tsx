@@ -65,7 +65,10 @@ const categories: Record<string, [string, string]> = {
   economie: ["coin", "Gagner des Cantox, vendre et échanger."],
   combat: ["cantalame", "Comprendre le butin, les guerres et les sièges."],
   evenements: ["crate_epic", "Participer aux épreuves et suivre ses quêtes."],
-  items: ["multicantool_diamond", "Choisir ses outils, ouvrir une caisse et s’équiper."],
+  items: [
+    "multicantool_diamond",
+    "Comparer les objets, leurs effets et les moyens de les obtenir.",
+  ],
   autre: ["chest", "Gérer ses coffres et lier son compte Discord."],
 };
 

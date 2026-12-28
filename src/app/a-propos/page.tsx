@@ -67,7 +67,7 @@ const activities = [
     icon: "multicantool_diamond",
     name: "Récolter et construire",
     text: "Une Pickantaxe peut miner jusqu’à 49 blocs d’un coup. Compare les outils de la saison pour choisir celui qui convient à ton chantier.",
-    href: "/items",
+    href: "/wiki/items#objets",
     link: "Comparer les outils",
   },
   {
