@@ -241,7 +241,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
         slug: "prestige",
         title: "Prestige joueur et prestige royaume",
         summary:
-          "Deux pistes séparées. P0 à P6 pour le confort personnel. R0 à R5 pour claims, homes, warps, shops et claims renforcés. Homes P0 = 3. Claims R0 = 40.",
+          "Deux pistes séparées. P0 à P6 pour le confort personnel. R0 à R5 pour claims, homes, warps, shops et claims renforcés. Homes perso : 3 sans grade, 5 Aventurier, 8 VIP, 13 GOAT. Claims R0 = 40.",
         featured: true,
         related: ["identite-saison-1", "coffres-inventaires", "creer-gerer-royaume", "couronnes-boutique"],
         sections: [
@@ -278,13 +278,13 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
                 caption: "Paliers P0–P6",
                 headers: ["Palier", "Prestige (indicatif)", "Déblocage"],
                 rows: [
-                  ["P0", "0", "PC 27 slots, /ec 27 slots, 3 annonces HDV, homes perso 3, quota shop de base"],
-                  ["P1", "500", "Quota shop +25 %, 5 annonces HDV, homes 5"],
-                  ["P2", "1 500", "PC 36 slots, 8 annonces HDV"],
-                  ["P3", "3 500", "EC 54 slots, /feed (cooldown 10 min, hors combat)"],
-                  ["P4", "7 000", "PC 54 slots, 2e PC 27 slots, homes 8"],
-                  ["P5", "12 000", "2e PC 54, 12 annonces HDV, homes 10"],
-                  ["P6", "20 000", "Vol dans les claims de son propre royaume, 3e PC, mêmes QoL que l'abonnement Couronnes haut de gamme"],
+                  ["P0", "0", "PC 27 slots, /ec 27 slots, 3 annonces HDV, quota shop de base"],
+                  ["P1", "500", "Quota shop +25 %, 5 annonces HDV, 10 Couronnes"],
+                  ["P2", "1 500", "PC 36 slots, 8 annonces HDV, 20 Couronnes"],
+                  ["P3", "3 500", "EC 54 slots, /feed (cooldown 10 min, hors combat), 30 Couronnes"],
+                  ["P4", "7 000", "PC 54 slots, 2e PC 27 slots, 45 Couronnes"],
+                  ["P5", "12 000", "2e PC 54, 12 types HDV, 60 Couronnes"],
+                  ["P6", "20 000", "Vol dans les claims de son propre royaume, 3e PC, 22 types HDV, 100 Couronnes, achat de slots de homes"],
                 ],
               },
             ],
@@ -317,6 +317,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             list: [
               "Le coffre de royaume est un inventaire virtuel, distinct des coffres posés. Il ne drop jamais et n'est jamais lootable en guerre.",
               "Un royaume neuf commence à R0 : 40 claims.",
+              "À R5, un officier ou supérieur peut acheter des slots extra de homes, /rw et /rshop via /shop custom. Le paiement sort de la banque du royaume.",
             ],
           },
         ],
@@ -419,7 +420,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             id: "lecture",
             title: "Comment lire cette page",
             paragraphs: [
-              "Les commandes listées ici sont utilisables par tout joueur, sauf note contraire. Le confort (homes, coffres, /feed, vol en claim) suit le prestige joueur ou l'abonnement Couronnes.",
+              "Les commandes listées ici sont utilisables par tout joueur, sauf note contraire. Les homes perso suivent le grade : 3 sans grade, 5 Aventurier, 8 VIP, 13 GOAT. Coffres, /feed et vol en claim suivent le prestige joueur ou l'abonnement Couronnes.",
               "Les sous-commandes de royaume (/r …, alias /f) sont documentées dans la catégorie Royaumes.",
             ],
           },
@@ -501,7 +502,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
               },
               {
                 syntax: "/home",
-                description: "Homes personnels. P0 : 3 homes.",
+                description: "Homes personnels. 3 sans grade, 5 Aventurier, 8 VIP, 13 GOAT.",
                 note: "Alias : /homes. Pose : /sethome. Suppression : /delhome.",
               },
               {
@@ -529,7 +530,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
               {
                 syntax: "/shop",
                 description: "Shop Cantox.",
-                note: "Alias : /adminshop",
+                note: "Alias : /adminshop. `/shop custom` : items custom.",
               },
               {
                 syntax: "/sell hand|all",
@@ -552,7 +553,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
               {
                 syntax: "/boutique",
                 description: "Boutique Couronnes.",
-                note: "Alias : /store",
+                note: "Alias : /store. `/boutique custom` : items custom.",
               },
               {
                 syntax: "/vote",
@@ -657,7 +658,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
         slug: "teleportation",
         title: "Téléportation",
         summary:
-          "Warmup 3 s, cooldown global 30 s, /rtp 5 min. /spawn vers le Hub. /rtp Build ou Ressources. Homes perso : 3 dès P0.",
+          "Warmup 3 s, cooldown global 30 s, /rtp 5 min. /spawn vers le Hub. /rtp Build ou Ressources. Homes perso : 3 sans grade, 5 Aventurier, 8 VIP, 13 GOAT.",
         related: ["commandes-joueur", "mondes", "vie-de-royaume", "events-royaume"],
         sections: [
           {
@@ -681,7 +682,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
                   ["/spawn", "Hub", "Toujours"],
                   ["/rtp", "Monde Build ou Monde Ressources", "Jamais Hub, jamais Warzone"],
                   ["/mondes", "Hub, Build, Ressources, Warzone", "GUI ou argument"],
-                  ["/home", "Homes perso", "P0 = 3, puis prestige"],
+                  ["/home", "Homes perso", "3 / 5 / 8 / 13 selon le grade"],
                   ["/r home", "Homes de royaume", "Claim du royaume, Monde Build"],
                   ["/rw", "Warps de royaume", "Publics si le warp l'est"],
                   ["/events", "Instance d'event", "Join / spectate / leave"],
@@ -722,7 +723,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             id: "homes",
             title: "Homes personnels",
             paragraphs: [
-              "P0 donne 3 homes. P1 en donne 5, P4 en donne 8, P5 en donne 10. L'abonnement Couronnes peut relever le confort jusqu'au palier le plus élevé entre prestige et abonnement.",
+              "Sans grade : 3 homes. Aventurier : 5. VIP : 8. GOAT : 13. Au prestige joueur max, un slot extra s'achète à /shop custom pour 1 000 000 Cantox.",
             ],
             commands: [
               {
@@ -745,20 +746,20 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
         slug: "grades-permissions",
         title: "Confort, prestige et staff",
         summary:
-          "Le confort suit le prestige joueur ou l'abonnement Couronnes. Daily 1 000 sans bonus payant. Le staff n'a aucun avantage QoL de grade payant.",
+          "Homes perso selon le grade. Le reste du confort suit le prestige joueur ou l'abonnement Couronnes. Daily 1 000 sans bonus payant. Le staff n'a aucun avantage QoL de grade payant.",
         related: ["prestige", "coffres-inventaires", "couronnes-boutique", "commandes-joueur"],
         sections: [
           {
             id: "confort",
             title: "D'où vient le confort",
             paragraphs: [
-              "Homes, coffres privés, enderchest, annonces HDV, /feed et vol en claim suivent le prestige joueur. L'abonnement Couronnes donne le même type de confort, jamais plus d'annonces HDV que P6, jamais un avantage PvP.",
+              "Homes perso : 3 sans grade, 5 Aventurier, 8 VIP, 13 GOAT. Coffres privés, enderchest, types HDV, /feed et vol en claim suivent le prestige joueur. Les abonnements ajoutent du confort. P6 atteint 22 types HDV. Jamais un avantage PvP.",
             ],
             tables: [
               {
-                headers: ["Confort", "P0", "P6 ou abonnement haut de gamme"],
+                headers: ["Confort", "Sans grade / P0", "Grade ou P6"],
                 rows: [
-                  ["Homes perso", "3", "10"],
+                  ["Homes perso", "3", "5 Aventurier, 8 VIP, 13 GOAT"],
                   ["Annonces HDV", "3", "12"],
                   ["PC", "27 slots", "PC 54 + 2e PC 54 + 3e PC"],
                   ["EC", "27 slots", "54 slots"],
@@ -780,7 +781,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             title: "Staff",
             list: [
               "Les modos n'ont aucun avantage QoL de grade payant.",
-              "Outils staff : modération, inspection d'inventaires, /lastdeath, /waradmin, /chunkprotect, /jury, /combattant.",
+              "Outils staff : modération, inspection d'inventaires, /lastdeath, /waradmin, /chunkprotect, /jury, /combattant, /crate station.",
               "/lastdeath est une commande staff : inventaire de la dernière mort, restitution.",
             ],
           },
@@ -1052,7 +1053,8 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             list: [
               "Pose uniquement dans un claim du royaume, Monde Build.",
               "Tous les membres avec HOME_TP peuvent se téléporter. Défaut : tout le monde.",
-              "Nombre max de homes = prestige royaume. R0 = 1.",
+              "Nombre max de homes = prestige royaume. R0 = 1. Commandes : /r home, /r sethome, /r delhome, /r homes (alias /rhome, /fhome).",
+              "Tous les membres avec HOME_TP s'y téléportent. Au prestige royaume max, un officier peut acheter un slot extra via /shop custom, payé par la banque.",
               "/r spawn est un home spécial, distinct des homes nommés.",
             ],
             commands: [
@@ -1227,13 +1229,18 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             title: "Rôle du shop",
             paragraphs: [
               "Le shop admin est un plancher de vente et un puits, pas un marché équitable. Le prix d'achat est toujours très supérieur au prix de vente. Le HDV reste le marché entre joueurs.",
-              "/shop et /boutique sont deux commandes distinctes. /boutique ouvre les Couronnes.",
+              "/shop et /boutique sont deux commandes distinctes. /boutique ouvre les Couronnes. `/shop custom` ouvre la catégorie Items custom.",
             ],
             commands: [
               {
                 syntax: "/shop",
                 description: "Ouvre le shop Cantox.",
-                note: "Alias : /adminshop",
+                note: "Alias : /adminshop. `/shop custom` : items custom.",
+              },
+              {
+                syntax: "/shop custom",
+                description: "Catégorie Items custom : slots, clés, outils, Cantalame, Statio-Lytras.",
+                note: "Alias : /boutique custom",
               },
               {
                 syntax: "/sell hand",
@@ -1288,7 +1295,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             title: "Hôtel des ventes",
             list: [
               "Taxe de vente : 5 %.",
-              "Nombre d'annonces = prestige joueur. P0 = 3, P6 = 12. L'abonnement Couronnes ne donne pas plus d'annonces que P6.",
+              "Le plafond HDV compte les types d'items distincts. P0 = 3, P5 = 12, P6 = 22. Aventurier +2, VIP +5, GOAT +10.",
               "Items custom et spawners vendables.",
               "Confirmation à l'achat. Impossible d'acheter sa propre annonce.",
             ],
@@ -1321,7 +1328,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
         slug: "couronnes-boutique",
         title: "Couronnes et boutique",
         summary:
-          "Un seul solde de Couronnes. Commun 10, Rare 45, Épique 250, Mythique 1 000. Légendaire via ticket d'or. Aucun avantage PvP. Cantox jamais vendue.",
+          "Un seul solde de Couronnes. Commun 10, Rare 45, Épique 250, Mythique 1 000. Légendaire via ticket d'or. Cantox jamais vendue. Items custom, dont la Cantalame, au /shop custom.",
         featured: true,
         related: ["cantox", "prestige", "caisses-cles", "vote"],
         sections: [
@@ -1329,20 +1336,21 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             id: "principe",
             title: "Principe",
             paragraphs: [
-              "Les Couronnes s'achètent sur la boutique web, et se gagnent en faible quantité via votes, caisses et events. Elles servent aux cosmétiques et au confort. Le joueur a un seul solde, affiché en Couronnes.",
-              "Les prix en euros des packs de Couronnes ne sont pas publiés dans ce wiki. Aucune conversion euro / Couronne n'est indiquée ici.",
+              "Les Couronnes s'achètent sur la boutique web, et se gagnent via votes, caisses épiques et plus, events, et paliers de prestige joueur. Elles servent aux cosmétiques, au confort, et à la catégorie Items custom. Le joueur a un seul solde, affiché en Couronnes.",
+              "Les packs de Couronnes n'ont pas encore de tarif euro. Les abonnements affichent 2,99 €, 5,99 € et 13,99 € par mois ; le paiement reste fermé.",
             ],
             list: [
               "Jamais de Cantox vendue.",
               "Jamais de conversion Couronnes vers Cantox.",
               "Jamais d'avantage PvP ou d'event.",
-              "Jamais de spawners, Cantalame, kit de siège, clés PvP, claims ou prestige en boutique.",
+              "Jamais de spawners, kit de siège, claims ou prestige en boutique.",
+              "Items custom (`/shop custom`) : Cadeau du Roi, clés rare / épique / mythique, Cantaxe, Pickantaxe, Multi-Cantool, Cantalame, Statio-Lytras.",
             ],
             commands: [
               {
                 syntax: "/boutique",
                 description: "Ouvre la boutique Couronnes.",
-                note: "Alias : /store. Distincte de /shop.",
+                note: "Alias : /store. Distincte de /shop. `/boutique custom` ouvre Items custom.",
               },
             ],
           },
@@ -1371,7 +1379,9 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             list: [
               "Cosmétiques : titres, auras, capes, tags.",
               "Piste premium du pass de saison, cosmétique uniquement.",
-              "Abonnement confort : vol dans ses claims pour construire, EC/PC 54, PC supplémentaires.",
+              "Abonnements Aventurier, VIP, GOAT : coffres, HDV en types d'items, TP, file, roulette. GOAT vole dans ses claims.",
+              "Roulette hebdomadaire : 1 lancer gratuit si le compte site est lié. Mêmes chances pour tous. Jamais de Cantox.",
+              "Abonnement QoL Couronnes : stockage Aventurier et vol en claims, sans grade chat.",
             ],
           },
           {
@@ -1380,7 +1390,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             list: [
               "Résiliable. À l'expiration, le joueur retombe sur ses paliers de prestige.",
               "Le contenu des PC au-delà de la taille F2P est inaccessible mais conservé 14 jours, puis déplacé vers le PC restant ou le mail interne.",
-              "Le palier de rareté et le prix en Couronnes de l'abonnement et de la piste premium restent à caler. Ce wiki n'invente pas ces montants.",
+              "QoL Couronnes : 250 Couronnes / 30 jours. Pass premium : 250 Couronnes. Abonnements euros : paiement bientôt.",
             ],
           },
           {
@@ -1896,7 +1906,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
     name: "Items",
     tagline: "Outils, lame, armure, spawners, caisses",
     description:
-      "Items custom Saison 1, spawners à cadence 8 s, caisses et clés. Pas d'avantage boutique Couronnes.",
+      "Items custom Saison 1, spawners à cadence 8 s, caisses et clés. Le shop Items custom vend outils, Cantalame, Statio-Lytras et clés en Couronnes.",
     articles: [
       {
         slug: "items-forges",
@@ -1918,11 +1928,12 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
                   ["Multi-Cantool", "Outil polyvalent, bascule visuelle"],
                   ["Armure du Garde", "Set 4 pièces, confort et lisibilité. Bonus de combat éventuels désactivés en Warzone, guerre et events s'ils donnent un avantage PvP"],
                   ["Cantalame", "Voir l'article dédié"],
+                  ["Statio-Lytras", "Consommable : clic droit, vol libre 15 min. Non équipable. Très rare en Cadeau du Roi, aussi au /shop custom"],
                 ],
               },
             ],
             paragraphs: [
-              "Les items custom restent non désenchantables et non modifiables à l'enclume. Le kit de départ ne contient ni Pickantaxe, ni spawner, ni Cantalame.",
+              "Les items custom restent non désenchantables et non modifiables à l'enclume. Le kit de départ ne contient ni Pickantaxe, ni spawner, ni Cantalame. Cantaxe, Pickantaxe, Multi-Cantool, Cantalame et Statio-Lytras s'achètent aussi au /shop custom.",
             ],
           },
         ],
@@ -1943,7 +1954,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
               "Si le porteur meurt avec la Cantalame dans l'inventaire : −1 kill.",
               "Interdite dans tous les events : mini-jeux, tournois, events PvP, KOTH d'event. Confiscation temporaire à l'entrée, rendue à la sortie.",
               "Autorisée en Warzone et en guerre, hors events.",
-              "Jamais vendue en boutique Couronnes.",
+              "Vendue au shop Items custom pour 1 000 Couronnes (`/shop custom`).",
             ],
           },
         ],
@@ -2042,7 +2053,18 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             list: [
               "Votes, quêtes, classement PvP, events, collections.",
               "Jamais d'achat de clé contre argent réel si le contenu peut donner un avantage de jeu.",
-              "Les Couronnes n'achètent pas de clés en Saison 1.",
+              "Cadeau du Roi, clef rare, clef épique et clef mythique s'achètent en Couronnes au /shop custom.",
+            ],
+          },
+          {
+            id: "stations",
+            title: "Stations au Hub",
+            list: [
+              "Cadeau du Roi : clic droit sur la boîte aux lettres en tenant le courrier.",
+              "Trésor Public : clic droit sur le coffre du Hub avec la clef.",
+              "Médaille du Tournoi : clic droit sur l'autel.",
+              "Pièce Mythique : jeter la pièce dans l'eau de la fontaine.",
+              "Ticket Légendaire : clic droit, sans station.",
             ],
           },
           {
@@ -2050,8 +2072,8 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             title: "Butin",
             list: [
               "Cantox, items vanilla, spawners à faibles chances, cosmétiques.",
-              "Une caisse peut créditer des Couronnes sur le solde unique. Elle ne donne pas de jetons de rareté Couronne.",
-              "Les quantités exactes de Couronnes par caisse restent à calibrer.",
+              "Le Cadeau du Roi peut donner une Statio-Lytras, très rarement.",
+              "À partir de l'Épique, une caisse crédite des Couronnes sur le solde unique : Rare 1, Épique 2, Mythique 3, Légendaire 5. Elle ne donne pas de jetons de rareté Couronne.",
             ],
           },
           {
@@ -2063,7 +2085,7 @@ export const WIKI_CATEGORIES: WikiCategory[] = [
             commands: [
               {
                 syntax: "/crate",
-                description: "Aperçu des caisses. Stations physiques au Hub.",
+                description: "Aperçu des caisses. Ouverture aux stations du Hub.",
                 note: "/crate preview",
               },
             ],

@@ -19,8 +19,8 @@
  * Note : la Rune de Fortification est bien présente dans l'enum du plugin et
  * son listener est enregistré (CantalePlugin.java) — la ligne TODO.md
  * « suppression » correspond à l'ancienne version, remplacée par la refonte
- * « 1 rune = 1 chunk ». Les Statio-Lytras, eux, n'existent plus nulle part
- * comme item (simple mention texte dans les avantages de grade) : exclus.
+ * « 1 rune = 1 chunk ». Les Statio-Lytras sont un consommable : clic droit,
+ * vol libre 15 min, très rare en Cadeau du Roi et vendu au shop Items custom.
  */
 
 export type ItemCategory = "arme" | "outil" | "consommable" | "armure";
@@ -344,10 +344,32 @@ export const ITEMS: CatalogItem[] = [
     ],
     obtention: [
       "Toutes les caisses — de 0,5 % (Cadeau du Roi) aux récompenses majeures des caisses Épique et Mythique",
+      "Shop Items custom — 1 000 Couronnes (`/shop custom`)",
       "Ticket Légendaire — item au choix via ticket Discord",
     ],
     variants: [{ name: "Cantalame", note: "Épée en netherite évolutive" }],
     monogram: "CL",
+  },
+  {
+    slug: "statio-lytras",
+    name: "Statio-Lytras",
+    category: "consommable",
+    rarity: "epique",
+    tagline: "Vol libre pendant 15 minutes. Non équipable.",
+    description:
+      "La Statio-Lytras n'est pas une élytra à porter. Clic droit : le joueur vole comme en créatif pendant 15 minutes. Un second usage ajoute 15 minutes. Le vol se coupe en combat. Très rare dans le Cadeau du Roi, aussi vendue au shop Items custom.",
+    stats: [
+      { label: "Durée", value: "15 minutes, cumulables" },
+      { label: "Usage", value: "Clic droit, consommable" },
+      { label: "Équipement", value: "Impossible dans le slot plastron" },
+      { label: "Combat", value: "Vol coupé tant que le tag combat est actif" },
+    ],
+    obtention: [
+      "Caisse Cadeau du Roi (Vote) — très rare, récompense « Souffle Royal »",
+      "Shop Items custom — 250 Couronnes (`/shop custom`)",
+    ],
+    variants: [{ name: "Statio-Lytras", note: "Consommable de vol" }],
+    monogram: "SL",
   },
   {
     slug: "vie",
