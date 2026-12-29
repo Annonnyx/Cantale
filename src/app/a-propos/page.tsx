@@ -35,23 +35,23 @@ const worlds = [
   {
     slug: "build",
     icon: "grass",
-    name: "Build",
+    name: "Monde Build",
     action: "Installer sa base",
-    text: "Protège tes terres avec ton royaume. Le PvP est réservé aux sièges en guerre et aux événements PvP globaux.",
+    text: "Protège tes terres avec ton royaume. Hors claim, le Monde Build est une warzone où le PvP est ouvert.",
   },
   {
     slug: "ressources",
     icon: "pickantaxe_diamond",
-    name: "Ressources",
+    name: "Monde Ressources",
     action: "Remplir ses coffres",
-    text: "Mine et récolte sans PvP. Le monde est régulièrement réinitialisé et les terrains ne peuvent pas être protégés.",
+    text: "Mine et récolte sans PvP. Aucun claim possible. Les réinitialisations sont annoncées à l’avance.",
   },
   {
-    slug: "warzone",
-    icon: "sword",
-    name: "Warzone",
-    action: "Affronter les autres",
-    text: "Les minerais rares attirent les joueurs. Le PvP est toujours actif et aucune parcelle ne peut être revendiquée.",
+    slug: "event",
+    icon: "star",
+    name: "Monde Event",
+    action: "Rejoindre une arène",
+    text: "Entre dans une arène avec /arene 1 ou /arene 2. Utilise /event pour rejoindre l’événement en cours.",
   },
 ];
 
@@ -72,10 +72,10 @@ const activities = [
   },
   {
     icon: "cantalame",
-    name: "Combattre en Warzone",
-    text: "Emporte ton équipement et affronte les autres joueurs. Tu peux toujours réapparaître, mais tu risques de perdre ton butin.",
-    href: "/wiki/combat/mort-respawn",
-    link: "Comprendre le butin",
+    name: "Combattre hors claim",
+    text: "Dans le Monde Build, le PvP est ouvert en dehors des claims. Si un autre joueur t’y élimine, il récupère ton butin.",
+    href: "/wiki/saison/mondes#build",
+    link: "Voir les règles du PvP",
   },
 ];
 
@@ -129,20 +129,35 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-5 border-l-2 border-gold bg-gold/5 p-6">
-          <div>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col items-start gap-3 border-l-2 border-gold bg-gold/5 p-6">
+            <h3 className="font-display text-xl font-semibold">
+              Respawn libre, sans limite de morts
+            </h3>
+            <p className="leading-relaxed text-steel-light">
+              Tu peux réapparaître après chaque mort. Au Hub et pendant les événements, tu gardes
+              ton inventaire. Ailleurs, ton butin dépend du lieu et des circonstances de ta mort.
+            </p>
+            <Link className="mt-auto text-gold hover:underline" href="/wiki/combat/mort-respawn">
+              Comprendre le butin →
+            </Link>
+          </div>
+          <div className="flex flex-col items-start gap-3 border-l-2 border-gold bg-gold/5 p-6">
             <h3 id="pas-title" className="scroll-mt-24 font-display text-xl font-semibold">
               Une saison de trois mois
             </h3>
-            <p className="mt-2 max-w-3xl leading-relaxed text-steel-light">
+            <p className="leading-relaxed text-steel-light">
               Ton royaume progresse dans quatre classements, PvP, Build, Économie et Events. À la
               fin de la saison, les soldes en Cantox et les prestiges repartent à zéro. Tu gardes
               tes cosmétiques et tes Couronnes.
             </p>
+            <Link
+              className="mt-auto text-gold hover:underline"
+              href="/wiki/saison/classements-saison"
+            >
+              Voir les règles de saison →
+            </Link>
           </div>
-          <Link className="text-gold hover:underline" href="/wiki/saison/classements-saison">
-            Voir les règles de saison →
-          </Link>
         </div>
       </section>
 

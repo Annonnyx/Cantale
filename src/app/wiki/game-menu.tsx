@@ -46,7 +46,7 @@ const menus: Record<string, [string, number, string, string, string]> = {
     672,
     "/mondes",
     "Sélection du monde",
-    "De gauche à droite, la boussole mène au Hub, l’herbe au Build, la pioche aux Ressources et l’épée à la Warzone.",
+    "De gauche à droite, la boussole mène au Hub, le bloc d’herbe au Monde Build, la pioche au Monde Ressources et l’étoile au Monde Event.",
   ],
   "quetes-collections": [
     "ui-28",
