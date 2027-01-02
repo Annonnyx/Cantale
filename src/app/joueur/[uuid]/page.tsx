@@ -36,7 +36,7 @@ function StatsGrid({ player }: { player: Player }) {
     { label: "Morts", value: new Intl.NumberFormat("fr-FR").format(player.deaths) },
     { label: "Série d'éliminations", value: new Intl.NumberFormat("fr-FR").format(player.killStreak) },
     { label: "Temps de jeu", value: formatPlaytime(player.playtime) },
-    { label: "Fortune", value: formatCantox(player.balance) },
+    { label: "Fortune", value: player.balance === null ? "Privée" : formatCantox(player.balance) },
     { label: "Réed chat", value: new Intl.NumberFormat("fr-FR").format(player.chatReactions) },
   ];
   return (
@@ -105,7 +105,7 @@ export default async function JoueurProfilePage({ params }: { params: Params }) 
     <main className="mx-auto w-full max-w-5xl px-5 pb-24 pt-28 sm:px-8">
       <header className="flex flex-col gap-4">
         <span className="font-tech text-[10px] uppercase tracking-[0.3em] text-ember-glow">
-          Registre — Profil joueur
+          Profil joueur
         </span>
         <div className="flex flex-wrap items-end gap-3">
           <h1 className="font-display text-4xl font-semibold leading-[1.05] text-bone sm:text-5xl">
@@ -172,7 +172,7 @@ export default async function JoueurProfilePage({ params }: { params: Params }) 
           uuid={player.uuid}
           username={player.username}
           initialLives={adminRow?.lives ?? player.lives}
-          initialBalance={adminRow?.balance ?? player.balance}
+          initialBalance={adminRow?.balance ?? player.balance ?? 0}
           discordId={adminRow?.discordId ?? null}
         />
       )}
